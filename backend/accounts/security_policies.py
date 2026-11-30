@@ -9,6 +9,7 @@ from typing import Dict, Any, Tuple, List, Optional
 from datetime import datetime, timezone, timedelta
 
 class PasswordComplexityEvaluator:
+    """Class `PasswordComplexityEvaluator` implementation."""
     MIN_LENGTH = 10
     MAX_LENGTH = 128
     MIN_ENTROPY_BITS = 45.0
@@ -67,6 +68,7 @@ class PasswordComplexityEvaluator:
         return (len(errors) == 0, errors)
 
 class AccountLockoutManager:
+    """Class `AccountLockoutManager` implementation."""
     MAX_FAILED_ATTEMPTS = 5
     LOCKOUT_DURATION_MINUTES = 30
     ATTEMPT_WINDOW_MINUTES = 15
