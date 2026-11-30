@@ -3,6 +3,7 @@ from django.conf import settings
 from apps.academics.models import Subject
 
 class ExamSession(models.Model):
+    """Class `ExamSession` implementation."""
     class Status(models.TextChoices):
         DRAFT = 'DRAFT', 'Draft'
         VALIDATED = 'VALIDATED', 'Validated'
@@ -37,6 +38,7 @@ class ExamSession(models.Model):
 
 
 class TimeSlot(models.Model):
+    """Class `TimeSlot` implementation."""
     name = models.CharField(max_length=100)
     slot_code = models.CharField(max_length=30, unique=True)
     start_time = models.TimeField()
@@ -51,6 +53,7 @@ class TimeSlot(models.Model):
 
 
 class ExamSubject(models.Model):
+    """Class `ExamSubject` implementation."""
     exam_session = models.ForeignKey(ExamSession, on_delete=models.CASCADE, related_name='exam_subjects')
     subject = models.ForeignKey(Subject, on_delete=models.CASCADE, related_name='exam_instances')
     planned_date = models.DateField(null=True, blank=True)
