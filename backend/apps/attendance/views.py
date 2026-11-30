@@ -16,6 +16,7 @@ from apps.examinations.models import ExamSubject
 from apps.infrastructure.models import ExaminationRoom
 
 class ExamAttendanceSheetViewSet(viewsets.ModelViewSet):
+    """Class `ExamAttendanceSheetViewSet` implementation."""
     queryset = ExamAttendanceSheet.objects.select_related('exam_subject__subject', 'room__building', 'invigilator__user').prefetch_related('records__student').all()
     serializer_class = ExamAttendanceSheetSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -189,6 +190,7 @@ class ExamAttendanceSheetViewSet(viewsets.ModelViewSet):
 
 
 class AttendanceRecordViewSet(viewsets.ModelViewSet):
+    """Class `AttendanceRecordViewSet` implementation."""
     queryset = AttendanceRecord.objects.select_related('sheet', 'student').prefetch_related('correction_audits').all()
     serializer_class = AttendanceRecordSerializer
     permission_classes = [permissions.IsAuthenticated]
