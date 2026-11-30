@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import ExamAttendanceSheet, AttendanceRecord, AttendanceCorrectionAudit
 
 class AttendanceCorrectionAuditSerializer(serializers.ModelSerializer):
+    """Class `AttendanceCorrectionAuditSerializer` implementation."""
     corrected_by_name = serializers.CharField(source='corrected_by.username', read_only=True)
 
     class Meta:
@@ -10,6 +11,7 @@ class AttendanceCorrectionAuditSerializer(serializers.ModelSerializer):
 
 
 class AttendanceRecordSerializer(serializers.ModelSerializer):
+    """Class `AttendanceRecordSerializer` implementation."""
     student_roll = serializers.CharField(source='student.roll_no', read_only=True)
     student_name = serializers.CharField(source='student.full_name', read_only=True)
     student_reg = serializers.CharField(source='student.registration_no', read_only=True)
@@ -21,6 +23,7 @@ class AttendanceRecordSerializer(serializers.ModelSerializer):
 
 
 class ExamAttendanceSheetSerializer(serializers.ModelSerializer):
+    """Class `ExamAttendanceSheetSerializer` implementation."""
     subject_code = serializers.CharField(source='exam_subject.subject.code', read_only=True)
     subject_name = serializers.CharField(source='exam_subject.subject.name', read_only=True)
     room_number = serializers.CharField(source='room.room_number', read_only=True)
