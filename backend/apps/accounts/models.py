@@ -3,6 +3,7 @@ from django.contrib.auth.models import AbstractUser
 from django.utils.translation import gettext_lazy as _
 
 class User(AbstractUser):
+    """Class `User` implementation."""
     class Role(models.TextChoices):
         ADMIN = 'ADMIN', _('Administrator')
         FACULTY = 'FACULTY', _('Faculty / Invigilator')
@@ -38,6 +39,7 @@ class User(AbstractUser):
 
 
 class UserActivityLog(models.Model):
+    """Class `UserActivityLog` implementation."""
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='activities', null=True, blank=True)
     action = models.CharField(max_length=100)
     ip_address = models.GenericIPAddressField(null=True, blank=True)
