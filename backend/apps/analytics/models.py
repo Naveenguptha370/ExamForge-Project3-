@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 
 class GeneratedReport(models.Model):
+    """Class `GeneratedReport` implementation."""
     class ReportType(models.TextChoices):
         EXECUTIVE_SUMMARY = 'EXECUTIVE_SUMMARY', 'Executive Examination Summary'
         READINESS_INDEX = 'READINESS_INDEX', 'Examination Readiness Index'
