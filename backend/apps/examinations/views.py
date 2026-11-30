@@ -6,12 +6,14 @@ from .serializers import ExamSessionSerializer, TimeSlotSerializer, ExamSubjectS
 from apps.academics.models import Subject
 
 class TimeSlotViewSet(viewsets.ModelViewSet):
+    """Class `TimeSlotViewSet` implementation."""
     queryset = TimeSlot.objects.filter(is_active=True)
     serializer_class = TimeSlotSerializer
     permission_classes = [permissions.IsAuthenticated]
 
 
 class ExamSessionViewSet(viewsets.ModelViewSet):
+    """Class `ExamSessionViewSet` implementation."""
     queryset = ExamSession.objects.all()
     serializer_class = ExamSessionSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -57,6 +59,7 @@ class ExamSessionViewSet(viewsets.ModelViewSet):
 
 
 class ExamSubjectViewSet(viewsets.ModelViewSet):
+    """Class `ExamSubjectViewSet` implementation."""
     queryset = ExamSubject.objects.select_related('exam_session', 'subject', 'time_slot').all()
     serializer_class = ExamSubjectSerializer
     permission_classes = [permissions.IsAuthenticated]
