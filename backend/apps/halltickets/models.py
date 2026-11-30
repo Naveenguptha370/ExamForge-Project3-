@@ -4,6 +4,7 @@ from apps.students.models import StudentProfile
 from apps.examinations.models import ExamSession, ExamSubject
 
 class HallTicket(models.Model):
+    """Class `HallTicket` implementation."""
     student = models.ForeignKey(StudentProfile, on_delete=models.CASCADE, related_name='hall_tickets')
     exam_session = models.ForeignKey(ExamSession, on_delete=models.CASCADE, related_name='hall_tickets')
     ticket_number = models.CharField(max_length=60, unique=True)
@@ -23,6 +24,7 @@ class HallTicket(models.Model):
 
 
 class HallTicketEntry(models.Model):
+    """Class `HallTicketEntry` implementation."""
     hall_ticket = models.ForeignKey(HallTicket, on_delete=models.CASCADE, related_name='entries')
     exam_subject = models.ForeignKey(ExamSubject, on_delete=models.CASCADE)
     exam_date = models.DateField()
