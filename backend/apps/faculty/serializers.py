@@ -3,6 +3,7 @@ from .models import FacultyProfile, FacultyAvailability, FacultyLeave
 from apps.accounts.serializers import UserSerializer
 
 class FacultyProfileSerializer(serializers.ModelSerializer):
+    """Class `FacultyProfileSerializer` implementation."""
     user_details = UserSerializer(source='user', read_only=True)
     full_name = serializers.CharField(source='user.get_full_name', read_only=True)
     department_name = serializers.CharField(source='department.name', read_only=True)
@@ -15,6 +16,7 @@ class FacultyProfileSerializer(serializers.ModelSerializer):
 
 
 class FacultyAvailabilitySerializer(serializers.ModelSerializer):
+    """Class `FacultyAvailabilitySerializer` implementation."""
     faculty_name = serializers.CharField(source='faculty.user.get_full_name', read_only=True)
 
     class Meta:
@@ -23,6 +25,7 @@ class FacultyAvailabilitySerializer(serializers.ModelSerializer):
 
 
 class FacultyLeaveSerializer(serializers.ModelSerializer):
+    """Class `FacultyLeaveSerializer` implementation."""
     faculty_name = serializers.CharField(source='faculty.user.get_full_name', read_only=True)
     employee_id = serializers.CharField(source='faculty.employee_id', read_only=True)
 
