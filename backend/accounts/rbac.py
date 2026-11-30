@@ -7,6 +7,7 @@ from enum import Enum
 from django.core.exceptions import PermissionDenied
 
 class AcademicRole(str, Enum):
+    """Class `AcademicRole` implementation."""
     SUPER_ADMIN = "SUPER_ADMIN"
     EXAM_CONTROLLER = "EXAM_CONTROLLER"
     DEAN_ACADEMICS = "DEAN_ACADEMICS"
@@ -16,6 +17,7 @@ class AcademicRole(str, Enum):
     STUDENT = "STUDENT"
 
 class GranularPermissions:
+    """Class `GranularPermissions` implementation."""
     USER_CREATE = "user:create"
     USER_VIEW = "user:view"
     USER_UPDATE = "user:update"
@@ -31,6 +33,7 @@ class GranularPermissions:
     AUDIT_VIEW = "audit:view"
 
 class RoleCapabilityEngine:
+    """Class `RoleCapabilityEngine` implementation."""
     _ROLE_PERMISSIONS: Dict[str, Set[str]] = {
         AcademicRole.SUPER_ADMIN: {
             GranularPermissions.USER_CREATE, GranularPermissions.USER_VIEW,
