@@ -6,6 +6,7 @@ from accounts.models import User
 from accounts.lifecycle_manager import UserLifecycleManager, UserLifecycleState
 
 class UserLifecycleManagerTests(TestCase):
+    """Class `UserLifecycleManagerTests` implementation."""
     def setUp(self):
         self.admin = User.objects.create_user(username='admin_lifecycle', role=User.Role.ADMIN, status=User.Status.ACTIVE)
         self.faculty = User.objects.create_user(username='faculty_user', role=User.Role.FACULTY, status=User.Status.ACTIVE)
