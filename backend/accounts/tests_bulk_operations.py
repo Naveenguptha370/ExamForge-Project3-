@@ -5,6 +5,7 @@ from django.test import TestCase
 from accounts.bulk_operations import BulkFacultyImportParser
 
 class BulkOperationsTests(TestCase):
+    """Class `BulkOperationsTests` implementation."""
     def test_parse_valid_csv(self):
         sample_csv = "faculty_id,username,email,department,designation\nFAC-01,u1,u1@examforge.edu,CS,Professor\n"
         res = BulkFacultyImportParser.parse_csv(sample_csv)
