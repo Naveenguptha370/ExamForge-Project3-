@@ -1,6 +1,7 @@
 from django.db import models
 
 class Department(models.Model):
+    """Class `Department` implementation."""
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True, default='')
@@ -15,6 +16,7 @@ class Department(models.Model):
 
 
 class Course(models.Model):
+    """Class `Course` implementation."""
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=150)
     department = models.ForeignKey(Department, on_delete=models.CASCADE, related_name='courses')
@@ -26,6 +28,7 @@ class Course(models.Model):
 
 
 class Branch(models.Model):
+    """Class `Branch` implementation."""
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=150)
     course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='branches')
@@ -38,6 +41,7 @@ class Branch(models.Model):
 
 
 class Semester(models.Model):
+    """Class `Semester` implementation."""
     class Term(models.TextChoices):
         ODD = 'ODD', 'Odd Semester'
         EVEN = 'EVEN', 'Even Semester'
@@ -56,6 +60,7 @@ class Semester(models.Model):
 
 
 class Subject(models.Model):
+    """Class `Subject` implementation."""
     code = models.CharField(max_length=20, unique=True)
     name = models.CharField(max_length=200)
     department = models.ForeignKey(Department, on_delete=models.CASCADE, related_name='subjects')
