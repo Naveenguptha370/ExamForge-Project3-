@@ -33,12 +33,14 @@ logger = logging.getLogger(__name__)
 # ─── Constants ───────────────────────────────────────────────────────────────────
 
 class StatusChoices(models.TextChoices):
+    """Class `StatusChoices` implementation."""
     ACTIVE = 'active', 'Active'
     INACTIVE = 'inactive', 'Inactive'
     ARCHIVED = 'archived', 'Archived'
 
 
 class SubjectTypeChoices(models.TextChoices):
+    """Class `SubjectTypeChoices` implementation."""
     CORE = 'core', 'Core'
     ELECTIVE = 'elective', 'Elective'
     LAB = 'lab', 'Laboratory'
@@ -48,6 +50,7 @@ class SubjectTypeChoices(models.TextChoices):
 
 
 class CourseDurationChoices(models.IntegerChoices):
+    """Class `CourseDurationChoices` implementation."""
     ONE_YEAR = 1, '1 Year'
     TWO_YEARS = 2, '2 Years'
     THREE_YEARS = 3, '3 Years'
