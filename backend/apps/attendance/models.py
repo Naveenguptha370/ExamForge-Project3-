@@ -6,6 +6,7 @@ from apps.faculty.models import FacultyProfile
 from apps.students.models import StudentProfile
 
 class ExamAttendanceSheet(models.Model):
+    """Class `ExamAttendanceSheet` implementation."""
     exam_subject = models.ForeignKey(ExamSubject, on_delete=models.CASCADE, related_name='attendance_sheets')
     room = models.ForeignKey(ExaminationRoom, on_delete=models.CASCADE, related_name='attendance_sheets')
     invigilator = models.ForeignKey(FacultyProfile, on_delete=models.SET_NULL, null=True, blank=True, related_name='supervised_sheets')
@@ -29,6 +30,7 @@ class ExamAttendanceSheet(models.Model):
 
 
 class AttendanceRecord(models.Model):
+    """Class `AttendanceRecord` implementation."""
     class Status(models.TextChoices):
         PRESENT = 'PRESENT', 'Present'
         ABSENT = 'ABSENT', 'Absent'
@@ -54,6 +56,7 @@ class AttendanceRecord(models.Model):
 
 
 class AttendanceCorrectionAudit(models.Model):
+    """Class `AttendanceCorrectionAudit` implementation."""
     attendance_record = models.ForeignKey(AttendanceRecord, on_delete=models.CASCADE, related_name='correction_audits')
     previous_status = models.CharField(max_length=20)
     new_status = models.CharField(max_length=20)
