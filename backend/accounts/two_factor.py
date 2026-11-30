@@ -10,6 +10,7 @@ import os
 from typing import List, Tuple, Optional
 
 class TOTPEngine:
+    """Class `TOTPEngine` implementation."""
     TIME_STEP = 30
     DIGITS = 6
 
