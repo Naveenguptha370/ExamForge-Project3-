@@ -5,6 +5,7 @@ from django.test import TestCase
 from accounts.rate_limiting import RateLimiter
 
 class RateLimiterTests(TestCase):
+    """Class `RateLimiterTests` implementation."""
     def test_rate_limit_enforcement(self):
         ip = "192.168.1.55"
         endpoint = "/api/auth/login/"
