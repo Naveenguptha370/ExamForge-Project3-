@@ -3,6 +3,7 @@ from .models import AuditLog
 from .serializers import AuditLogSerializer
 
 class AuditLogViewSet(viewsets.ReadOnlyModelViewSet):
+    """Class `AuditLogViewSet` implementation."""
     queryset = AuditLog.objects.select_related('user').all()
     serializer_class = AuditLogSerializer
     permission_classes = [permissions.IsAuthenticated]
