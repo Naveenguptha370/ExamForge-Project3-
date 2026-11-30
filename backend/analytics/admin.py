@@ -4,6 +4,7 @@ from .models import AnalyticsSnapshot, DepartmentMetric, SystemHealthLog, UserAc
 
 
 class DepartmentMetricInline(admin.TabularInline):
+    """Class `DepartmentMetricInline` implementation."""
     model = DepartmentMetric
     extra = 0
     readonly_fields = ["department_code", "department_name", "student_count", "faculty_count"]
@@ -12,6 +13,7 @@ class DepartmentMetricInline(admin.TabularInline):
 
 @admin.register(AnalyticsSnapshot)
 class AnalyticsSnapshotAdmin(admin.ModelAdmin):
+    """Class `AnalyticsSnapshotAdmin` implementation."""
     list_display = ["date", "period", "total_students", "total_registrations",
                     "seats_allocated", "invigilation_duties", "created_at"]
     list_filter = ["period"]
@@ -22,6 +24,7 @@ class AnalyticsSnapshotAdmin(admin.ModelAdmin):
 
 @admin.register(SystemHealthLog)
 class SystemHealthLogAdmin(admin.ModelAdmin):
+    """Class `SystemHealthLogAdmin` implementation."""
     list_display = ["timestamp", "status_display", "db_response_ms", "pending_notifications"]
     list_filter = ["status"]
     date_hierarchy = "timestamp"
@@ -36,6 +39,7 @@ class SystemHealthLogAdmin(admin.ModelAdmin):
 
 @admin.register(UserActivityLog)
 class UserActivityLogAdmin(admin.ModelAdmin):
+    """Class `UserActivityLogAdmin` implementation."""
     list_display = ["user", "action", "resource_type", "resource_id", "timestamp"]
     list_filter = ["action", "resource_type"]
     search_fields = ["user__email", "resource_id"]
