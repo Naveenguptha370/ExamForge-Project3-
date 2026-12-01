@@ -3,6 +3,7 @@ from django.conf import settings
 from apps.academics.models import Department
 
 class FacultyProfile(models.Model):
+    """Class `FacultyProfile` implementation."""
     class Designation(models.TextChoices):
         PROFESSOR = 'PROFESSOR', 'Professor'
         ASSOC_PROFESSOR = 'ASSOC_PROFESSOR', 'Associate Professor'
@@ -30,6 +31,7 @@ class FacultyProfile(models.Model):
 
 
 class FacultyAvailability(models.Model):
+    """Class `FacultyAvailability` implementation."""
     faculty = models.ForeignKey(FacultyProfile, on_delete=models.CASCADE, related_name='availabilities')
     date = models.DateField()
     time_slot_name = models.CharField(max_length=50, default='Morning', help_text='Morning, Afternoon or specific slot')
@@ -46,6 +48,7 @@ class FacultyAvailability(models.Model):
 
 
 class FacultyLeave(models.Model):
+    """Class `FacultyLeave` implementation."""
     class Status(models.TextChoices):
         PENDING = 'PENDING', 'Pending'
         APPROVED = 'APPROVED', 'Approved'
