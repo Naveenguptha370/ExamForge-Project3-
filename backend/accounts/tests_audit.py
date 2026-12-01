@@ -7,6 +7,7 @@ from accounts.models import User, AuditLog
 from accounts.audit_service import AuditTrailService
 
 class AuditTrailServiceTests(TestCase):
+    """Class `AuditTrailServiceTests` implementation."""
     def setUp(self):
         self.admin = User.objects.create_user(
             username='audit_admin',
