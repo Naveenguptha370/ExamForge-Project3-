@@ -7,6 +7,7 @@ from typing import Dict, List, Optional
 from datetime import datetime, timezone, timedelta
 
 class UserDeviceSession:
+    """Class `UserDeviceSession` implementation."""
     def __init__(self, session_key: str, user_id: int, user_agent: str, ip_address: str):
         self.session_key = session_key
         self.user_id = user_id
@@ -19,6 +20,7 @@ class UserDeviceSession:
         self.last_activity = datetime.now(timezone.utc)
 
 class SessionSecurityManager:
+    """Class `SessionSecurityManager` implementation."""
     MAX_CONCURRENT_SESSIONS = 3
     IDLE_TIMEOUT_MINUTES = 30
     _active_sessions: Dict[str, UserDeviceSession] = {}
