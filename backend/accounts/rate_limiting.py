@@ -6,6 +6,7 @@ from typing import Dict, Tuple, List
 from datetime import datetime, timezone, timedelta
 
 class RateLimiter:
+    """Class `RateLimiter` implementation."""
     MAX_REQUESTS_PER_MINUTE = 20
     _client_requests: Dict[str, List[datetime]] = {}
 
