@@ -7,6 +7,7 @@ import io
 from typing import Dict, Any
 
 class BulkFacultyImportParser:
+    """Class `BulkFacultyImportParser` implementation."""
     REQUIRED_FIELDS = ['faculty_id', 'username', 'email', 'department']
 
     @classmethod
