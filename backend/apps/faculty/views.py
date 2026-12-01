@@ -5,6 +5,7 @@ from .models import FacultyProfile, FacultyAvailability, FacultyLeave
 from .serializers import FacultyProfileSerializer, FacultyAvailabilitySerializer, FacultyLeaveSerializer
 
 class FacultyProfileViewSet(viewsets.ModelViewSet):
+    """Class `FacultyProfileViewSet` implementation."""
     queryset = FacultyProfile.objects.select_related('user', 'department').all()
     serializer_class = FacultyProfileSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -40,6 +41,7 @@ class FacultyProfileViewSet(viewsets.ModelViewSet):
 
 
 class FacultyAvailabilityViewSet(viewsets.ModelViewSet):
+    """Class `FacultyAvailabilityViewSet` implementation."""
     queryset = FacultyAvailability.objects.select_related('faculty__user').all()
     serializer_class = FacultyAvailabilitySerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -56,6 +58,7 @@ class FacultyAvailabilityViewSet(viewsets.ModelViewSet):
 
 
 class FacultyLeaveViewSet(viewsets.ModelViewSet):
+    """Class `FacultyLeaveViewSet` implementation."""
     queryset = FacultyLeave.objects.select_related('faculty__user', 'approved_by').all().order_by('-created_at')
     serializer_class = FacultyLeaveSerializer
     permission_classes = [permissions.IsAuthenticated]
