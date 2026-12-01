@@ -8,6 +8,7 @@ from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseU
 
 
 class UserManager(BaseUserManager):
+    """Class `UserManager` implementation."""
     def create_user(self, email=None, password=None, **extra_fields):
         username = extra_fields.get('username')
         if not email:
@@ -32,6 +33,7 @@ class UserManager(BaseUserManager):
 
 
 class RoleChoices(models.TextChoices):
+    """Class `RoleChoices` implementation."""
     ADMIN = 'admin', 'Administrator'
     EXAM_STAFF = 'exam_staff', 'Examination Staff'
     FACULTY = 'faculty', 'Faculty'
@@ -39,6 +41,7 @@ class RoleChoices(models.TextChoices):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+    """Class `User` implementation."""
     username = models.CharField(max_length=150, blank=True, default='')
     email = models.EmailField(unique=True, db_index=True)
     first_name = models.CharField(max_length=100, blank=True)
