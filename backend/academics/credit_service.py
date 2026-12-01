@@ -10,6 +10,7 @@ from typing import Dict, Any, List, Optional
 
 @dataclass
 class PromotionEvaluation:
+    """Class `PromotionEvaluation` implementation."""
     is_promoted: bool
     status: str  # PROMOTED, ELIGIBLE_WITH_BACKLOGS, NOT_PROMOTED_CREDIT_SHORTAGE
     earned_credits: float
@@ -19,6 +20,7 @@ class PromotionEvaluation:
 
 class CBCSCreditEvaluator:
     # Minimum credit percentage required for promotion to next year
+    """Class `CBCSCreditEvaluator` implementation."""
     PROMOTION_PERCENTAGE_RULES = {
         1: 50.0,  # Promotion to 2nd year: requires 50% of 1st year credits
         2: 60.0,  # Promotion to 3rd year: requires 60% of 1st & 2nd year credits
