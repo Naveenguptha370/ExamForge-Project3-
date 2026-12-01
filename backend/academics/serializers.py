@@ -226,6 +226,7 @@ class DepartmentWriteSerializer(serializers.ModelSerializer):
 # ─── Course Serializers ───────────────────────────────────────────────────────────
 
 class CourseListSerializer(serializers.ModelSerializer):
+    """Class `CourseListSerializer` implementation."""
     department_code = serializers.CharField(source='department.code', read_only=True)
     department_name = serializers.CharField(source='department.name', read_only=True)
     total_branches = serializers.ReadOnlyField()
@@ -243,6 +244,7 @@ class CourseListSerializer(serializers.ModelSerializer):
 
 
 class CourseDetailSerializer(serializers.ModelSerializer):
+    """Class `CourseDetailSerializer` implementation."""
     department_detail = DepartmentListSerializer(source='department', read_only=True)
     total_branches = serializers.ReadOnlyField()
     total_students = serializers.ReadOnlyField()
@@ -269,6 +271,7 @@ class CourseDetailSerializer(serializers.ModelSerializer):
 
 class CourseWriteSerializer(serializers.ModelSerializer):
 
+    """Class `CourseWriteSerializer` implementation."""
     class Meta:
         model = Course
         fields = [
@@ -322,6 +325,7 @@ class CourseWriteSerializer(serializers.ModelSerializer):
 # ─── Branch Serializers ───────────────────────────────────────────────────────────
 
 class BranchListSerializer(serializers.ModelSerializer):
+    """Class `BranchListSerializer` implementation."""
     course_code = serializers.CharField(source='course.code', read_only=True)
     course_name = serializers.CharField(source='course.name', read_only=True)
     department_code = serializers.CharField(source='course.department.code', read_only=True)
@@ -337,6 +341,7 @@ class BranchListSerializer(serializers.ModelSerializer):
 
 
 class BranchDetailSerializer(serializers.ModelSerializer):
+    """Class `BranchDetailSerializer` implementation."""
     course_detail = CourseListSerializer(source='course', read_only=True)
     total_students = serializers.ReadOnlyField()
     can_be_deleted = serializers.ReadOnlyField()
@@ -360,6 +365,7 @@ class BranchDetailSerializer(serializers.ModelSerializer):
 
 class BranchWriteSerializer(serializers.ModelSerializer):
 
+    """Class `BranchWriteSerializer` implementation."""
     class Meta:
         model = Branch
         fields = [
@@ -397,6 +403,7 @@ class BranchWriteSerializer(serializers.ModelSerializer):
 # ─── Semester Serializers ─────────────────────────────────────────────────────────
 
 class SemesterListSerializer(serializers.ModelSerializer):
+    """Class `SemesterListSerializer` implementation."""
     course_code = serializers.CharField(source='course.code', read_only=True)
     branch_code = serializers.CharField(source='branch.code', read_only=True, allow_null=True)
     total_subjects = serializers.ReadOnlyField()
@@ -413,6 +420,7 @@ class SemesterListSerializer(serializers.ModelSerializer):
 
 
 class SemesterDetailSerializer(serializers.ModelSerializer):
+    """Class `SemesterDetailSerializer` implementation."""
     course_detail = CourseListSerializer(source='course', read_only=True)
     branch_detail = BranchListSerializer(source='branch', read_only=True)
     academic_year_label = serializers.CharField(source='academic_year.label', read_only=True)
@@ -436,6 +444,7 @@ class SemesterDetailSerializer(serializers.ModelSerializer):
 
 class SemesterWriteSerializer(serializers.ModelSerializer):
 
+    """Class `SemesterWriteSerializer` implementation."""
     class Meta:
         model = Semester
         fields = [
@@ -485,6 +494,7 @@ class SemesterWriteSerializer(serializers.ModelSerializer):
 # ─── Subject Serializers ──────────────────────────────────────────────────────────
 
 class SubjectListSerializer(serializers.ModelSerializer):
+    """Class `SubjectListSerializer` implementation."""
     department_code = serializers.CharField(source='department.code', read_only=True)
     course_code = serializers.CharField(source='course.code', read_only=True)
     branch_code = serializers.CharField(source='branch.code', read_only=True, allow_null=True)
@@ -506,6 +516,7 @@ class SubjectListSerializer(serializers.ModelSerializer):
 
 
 class SubjectDetailSerializer(serializers.ModelSerializer):
+    """Class `SubjectDetailSerializer` implementation."""
     department_detail = DepartmentListSerializer(source='department', read_only=True)
     course_detail = CourseListSerializer(source='course', read_only=True)
     branch_detail = BranchListSerializer(source='branch', read_only=True)
@@ -536,6 +547,7 @@ class SubjectDetailSerializer(serializers.ModelSerializer):
 
 class SubjectWriteSerializer(serializers.ModelSerializer):
 
+    """Class `SubjectWriteSerializer` implementation."""
     class Meta:
         model = Subject
         fields = [
