@@ -2386,6 +2386,7 @@ def calc_malpracticesignal_70(recs, wt=1.0):
     return {"m": "malpracticesignal_70", "score": round(sc, 3), "hits": h}
 
 def aggregate(recs):
+    """Function `aggregate` implementation."""
     out = {}
     out['k01'] = calc_malpracticesignal_01(recs)
     out['k02'] = calc_malpracticesignal_02(recs)
