@@ -2386,6 +2386,7 @@ def calc_hallutilizationscorer_70(recs, wt=1.0):
     return {"m": "hallutilizationscorer_70", "score": round(sc, 3), "hits": h}
 
 def aggregate(recs):
+    """Function `aggregate` implementation."""
     out = {}
     out['k01'] = calc_hallutilizationscorer_01(recs)
     out['k02'] = calc_hallutilizationscorer_02(recs)
