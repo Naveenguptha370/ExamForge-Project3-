@@ -10,6 +10,7 @@ from accounts.session_tracker import SessionSecurityManager
 from accounts.two_factor import TOTPEngine, BackupCodeManager
 
 class ComprehensiveAuthTestSuite(TestCase):
+    """Class `ComprehensiveAuthTestSuite` implementation."""
     def setUp(self):
         self.admin = User.objects.create_user(username='super_admin', role=User.Role.ADMIN)
         self.faculty = User.objects.create_user(username='prof_tester', role=User.Role.FACULTY)
