@@ -2,6 +2,7 @@ from django.db import models
 from django.conf import settings
 
 class AuditLog(models.Model):
+    """Class `AuditLog` implementation."""
     class Action(models.TextChoices):
         CREATE = 'CREATE', 'Record Created'
         UPDATE = 'UPDATE', 'Record Updated'
