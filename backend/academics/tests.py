@@ -17,6 +17,7 @@ User = get_user_model()
 
 # ── Model Tests ────────────────────────────────────────────────
 class AcademicYearModelTest(TestCase):
+    """Class `AcademicYearModelTest` implementation."""
     def test_create_academic_year(self):
         year = AcademicYear.objects.create(label='2024-2025', status='active')
         self.assertEqual(str(year), '2024-2025')
@@ -35,6 +36,7 @@ class AcademicYearModelTest(TestCase):
 
 
 class DepartmentModelTest(TestCase):
+    """Class `DepartmentModelTest` implementation."""
     def test_create_department(self):
         dept = Department.objects.create(code='CSE', name='Computer Science & Engineering')
         self.assertEqual(str(dept), 'CSE — Computer Science & Engineering')
@@ -52,6 +54,7 @@ class DepartmentModelTest(TestCase):
 
 
 class CourseModelTest(TestCase):
+    """Class `CourseModelTest` implementation."""
     def setUp(self):
         self.dept = Department.objects.create(code='CSE', name='Computer Science')
 
@@ -65,6 +68,7 @@ class CourseModelTest(TestCase):
 
 
 class SemesterModelTest(TestCase):
+    """Class `SemesterModelTest` implementation."""
     def setUp(self):
         self.dept = Department.objects.create(code='CSE', name='CS')
         self.course = Course.objects.create(
@@ -86,6 +90,7 @@ class SemesterModelTest(TestCase):
 
 
 class SubjectModelTest(TestCase):
+    """Class `SubjectModelTest` implementation."""
     def setUp(self):
         self.dept   = Department.objects.create(code='CSE', name='CS')
         self.course = Course.objects.create(department=self.dept, code='BTECH', name='B.Tech', duration_years=4, total_semesters=8)
@@ -115,6 +120,7 @@ class SubjectModelTest(TestCase):
 
 # ── API Tests ─────────────────────────────────────────────────
 class DepartmentAPITest(APITestCase):
+    """Class `DepartmentAPITest` implementation."""
     def setUp(self):
         self.admin = User.objects.create_user(
             username='admin_test', password='Pass@1234', email='admin@test.com',
@@ -168,6 +174,7 @@ class DepartmentAPITest(APITestCase):
 
 
 class CourseAPITest(APITestCase):
+    """Class `CourseAPITest` implementation."""
     def setUp(self):
         self.admin = User.objects.create_user(username='admin2', password='Pass@1234', email='admin2@test.com')
         try:
@@ -194,6 +201,7 @@ class CourseAPITest(APITestCase):
 
 
 class AcademicDashboardAPITest(APITestCase):
+    """Class `AcademicDashboardAPITest` implementation."""
     def setUp(self):
         self.user = User.objects.create_user(username='staff1', password='Pass@1234', email='staff@test.com')
         self.client.force_authenticate(user=self.user)
