@@ -5,6 +5,7 @@ from django.test import TestCase
 from accounts.two_factor import TOTPEngine, BackupCodeManager
 
 class TwoFactorAuthenticationTests(TestCase):
+    """Class `TwoFactorAuthenticationTests` implementation."""
     def test_totp_generation_and_verification(self):
         secret = TOTPEngine.generate_secret()
         self.assertGreater(len(secret), 16)
