@@ -3,6 +3,7 @@ from .models import ExamSession, TimeSlot, ExamSubject
 from apps.academics.serializers import SubjectSerializer
 
 class TimeSlotSerializer(serializers.ModelSerializer):
+    """Class `TimeSlotSerializer` implementation."""
     formatted_time = serializers.SerializerMethodField()
 
     class Meta:
@@ -14,6 +15,7 @@ class TimeSlotSerializer(serializers.ModelSerializer):
 
 
 class ExamSubjectSerializer(serializers.ModelSerializer):
+    """Class `ExamSubjectSerializer` implementation."""
     subject_details = SubjectSerializer(source='subject', read_only=True)
     subject_code = serializers.CharField(source='subject.code', read_only=True)
     subject_name = serializers.CharField(source='subject.name', read_only=True)
@@ -31,6 +33,7 @@ class ExamSubjectSerializer(serializers.ModelSerializer):
 
 
 class ExamSessionSerializer(serializers.ModelSerializer):
+    """Class `ExamSessionSerializer` implementation."""
     subjects_count = serializers.IntegerField(source='exam_subjects.count', read_only=True)
     status_display = serializers.CharField(source='get_status_display', read_only=True)
 
