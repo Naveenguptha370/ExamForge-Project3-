@@ -5,6 +5,7 @@ from django.test import TestCase
 from accounts.security_policies import PasswordComplexityEvaluator, AccountLockoutManager
 
 class PasswordSecurityPolicyTests(TestCase):
+    """Class `PasswordSecurityPolicyTests` implementation."""
     def setUp(self):
         AccountLockoutManager.reset_lockout('prof_sharma')
 
