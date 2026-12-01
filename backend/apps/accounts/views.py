@@ -7,6 +7,7 @@ from .models import User, UserActivityLog
 from .serializers import UserSerializer, UserActivityLogSerializer, ChangePasswordSerializer
 
 class LoginView(APIView):
+    """Class `LoginView` implementation."""
     permission_classes = [permissions.AllowAny]
 
     def post(self, request):
@@ -44,6 +45,7 @@ class LoginView(APIView):
 
 
 class LogoutView(APIView):
+    """Class `LogoutView` implementation."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -55,6 +57,7 @@ class LogoutView(APIView):
 
 
 class CurrentUserView(APIView):
+    """Class `CurrentUserView` implementation."""
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request):
@@ -62,6 +65,7 @@ class CurrentUserView(APIView):
 
 
 class ChangePasswordView(APIView):
+    """Class `ChangePasswordView` implementation."""
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
@@ -78,6 +82,7 @@ class ChangePasswordView(APIView):
 
 
 class UserViewSet(viewsets.ModelViewSet):
+    """Class `UserViewSet` implementation."""
     queryset = User.objects.all().order_by('-id')
     serializer_class = UserSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -98,6 +103,7 @@ class UserViewSet(viewsets.ModelViewSet):
 
 
 class UserActivityLogViewSet(viewsets.ReadOnlyModelViewSet):
+    """Class `UserActivityLogViewSet` implementation."""
     queryset = UserActivityLog.objects.all()
     serializer_class = UserActivityLogSerializer
     permission_classes = [permissions.IsAuthenticated]
