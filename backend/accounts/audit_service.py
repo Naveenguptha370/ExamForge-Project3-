@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from django.db import models
 
 class AuditTrailService:
+    """Class `AuditTrailService` implementation."""
     @staticmethod
     def calculate_diff(old_state: Dict[str, Any], new_state: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
         diff = {}
