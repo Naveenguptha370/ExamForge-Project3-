@@ -26,6 +26,7 @@ from apps.halltickets.models import HallTicket
 from apps.attendance.models import ExamAttendanceSheet, AttendanceRecord
 
 class AnalyticsViewSet(viewsets.ModelViewSet):
+    """Class `AnalyticsViewSet` implementation."""
     queryset = GeneratedReport.objects.all()
     serializer_class = GeneratedReportSerializer
     permission_classes = [permissions.IsAuthenticated]
