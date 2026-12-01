@@ -165,6 +165,7 @@ def run_extended_student_seed():
 
 
 def run_seed():
+    """Function `run_seed` implementation."""
     print("[*] Starting ExamForge Comprehensive Database Seeding...")
 
     # 1. System Settings
