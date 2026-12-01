@@ -3,12 +3,14 @@ from .models import Department, Course, Branch, Semester, Subject
 from .serializers import DepartmentSerializer, CourseSerializer, BranchSerializer, SemesterSerializer, SubjectSerializer
 
 class DepartmentViewSet(viewsets.ModelViewSet):
+    """Class `DepartmentViewSet` implementation."""
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
     permission_classes = [permissions.IsAuthenticated]
 
 
 class CourseViewSet(viewsets.ModelViewSet):
+    """Class `CourseViewSet` implementation."""
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -22,6 +24,7 @@ class CourseViewSet(viewsets.ModelViewSet):
 
 
 class BranchViewSet(viewsets.ModelViewSet):
+    """Class `BranchViewSet` implementation."""
     queryset = Branch.objects.all()
     serializer_class = BranchSerializer
     permission_classes = [permissions.IsAuthenticated]
@@ -35,12 +38,14 @@ class BranchViewSet(viewsets.ModelViewSet):
 
 
 class SemesterViewSet(viewsets.ModelViewSet):
+    """Class `SemesterViewSet` implementation."""
     queryset = Semester.objects.all()
     serializer_class = SemesterSerializer
     permission_classes = [permissions.IsAuthenticated]
 
 
 class SubjectViewSet(viewsets.ModelViewSet):
+    """Class `SubjectViewSet` implementation."""
     queryset = Subject.objects.select_related('department', 'semester', 'branch').all()
     serializer_class = SubjectSerializer
     permission_classes = [permissions.IsAuthenticated]
